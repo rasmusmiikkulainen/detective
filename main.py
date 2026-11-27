@@ -11,16 +11,16 @@ class SearchResult:
     # shared pattern length used to highlight matches in search results
     pattern_size = -1
 
-    def __init__(self, line_num, line_content, occurences):
+    def __init__(self, line_num, line_content, occurrences):
         """
         Args:
             line_num (int): line number of the line where the pattern occurs
             line_content (str): contents of the line of text where the pattern occurs
-            occurences (list): starting indices of pattern matches in line_content
+            occurrences (list): starting indices of pattern matches in line_content
         """
         self.line_num = line_num
         self.line_content = line_content
-        self.occurences = occurences
+        self.occurrences = occurrences
 
     def formatted_result(self, /, numbered, hilit, only_line_num):
         """
@@ -38,9 +38,11 @@ class SearchResult:
         if numbered:
             num = f"{self.line_num}:  "
 
-        if hilit and self.occurences:
+        if hilit and self.occurrences:
+            # this section of the code merges overlapping match ranges
+            # it ensures that overlapping pattern matches are highlighted correctly
             ranges = []
-            for start in self.occurences:
+            for start in self.occurrences:
                 end = start + SearchResult.pattern_size
                 if ranges and start <= ranges[-1][1]:
                     previous_start, previous_end = ranges[-1]
@@ -147,7 +149,7 @@ def get_parser():
     """
     # the ArgumentParser object is where one defines command line arguments that the program uses
     parser = argparse.ArgumentParser(
-        # prog and description customize the help and usage messages shown with -h or --help
+        # prog and description customize the help and usage messages shown with --help
         prog="detective",
         description=(
             "Search a UTF-8 text file for a literal text pattern and print each matching line"
@@ -157,11 +159,10 @@ def get_parser():
     # now I tell the parser what kind of arguments it should accept
     # first I define positional arguments, which don't have a prefix
     # instead, they are parsed based on their order (position)
-    # here we define that out of the options which don't have a prefix,
-    # the value for pattern is set before the filename
+    # here: 1. pattern, 2. filename
 
     # the message defined in the argument help is printed when the user uses
-    # the --help or -h flag
+    # the --help flag
     parser.add_argument(
         "pattern",
         help="literal text to search for (must not be empty)",
@@ -171,12 +172,9 @@ def get_parser():
         help="path to the text file to search",
     )
 
-    # now let's define the regular arguments, which have a prefix and can be in any order
-    # by default, arguments accept a string value to be passed into them, like so:
-    # grep -f pattern.txt text.txt (here -f has value pattern.txt)
+    # now I define the regular arguments, which have a prefix and can be in any order
     # action="store_true" makes an argument a True/False switch,
     # where omitting it sets it to False and specifying it sets it to True
-    # this means it does not take a string value, unlike grep in the example
 
     parser.add_argument(
         "-n",

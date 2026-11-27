@@ -10,7 +10,7 @@ The program:
 2. reads the file one line at a time and searches each line using a simplified Boyer-Moore algorithm with the bad-character rule; matching is case-insensitive by default, or case-sensitive with `--case-sensitive`
 3. prints each matching line, optionally showing line numbers with `--numbered`, highlighting matches with `--highlight`, or printing only matching line numbers with `--only-nums`
 #### Data format
-The pattern and text file must be encoded in UTF-8.
+The pattern and text file must be encoded in UTF-8. The pattern can't contain newline characters. If not using the `--case-sensitive` flag, the pattern must only contain characters whose lowercase representation preserves their length.
 ### Correctness
 #### Typical test case
 File [shakespeare.txt](https://github.com/rasmusmiikkulainen/detective/blob/main/shakespeare.txt) contains the Complete Works of William Shakespeare ebook. The user first consults the `--help` to understand how to use the program:
@@ -45,12 +45,12 @@ $ python main.py -n -hl math shakespeare.txt
 $ python main.py woof shakespeare.txt -on
 171286
 ```
-When specifying `--highlight` or `-hl` the user should also see the matches highlighted with a gray backgound color.
+When specifying `--highlight` or `-hl` the user should also see the matches highlighted with a gray background color.
 #### Algorithms
 ##### Simplified Boyer-Moore string-search algorithm
-This algorithm used to search a file for the user-provided string pattern. The `search` function compares the pattern with sections of a line from right to left. It uses only the bad-character rule; it does not implement the good-suffix rule.
+This algorithm is used to search a file for the user-provided string pattern. The `search` function compares the pattern with sections of a line from right to left. It uses only the bad-character rule; it does not implement the good-suffix rule.
 
-The Boyer-Moore algorithm can be significantly faster than naive substring search because it preprocesses the pattern, allowing it to skip multiple characters at a time after a mismatch instead of checking every possible starting position. Preprocessing means transforming data into another form before using that data to perform another operation. In the Boyer-Moore, the algorithm uses a character lookup table created from the pattern, which, in this implementation of the algorithm, is a dictionary. The dictionary has a value for each of pattern's unique characters, with their value being set to the index of that character's last occurence in the pattern.
+The Boyer-Moore algorithm can be significantly faster than naive substring search because it preprocesses the pattern, allowing it to skip multiple characters at a time after a mismatch instead of checking every possible starting position. Preprocessing means transforming data into another form before using that data to perform another operation. In the Boyer-Moore, the algorithm uses a character lookup table created from the pattern, which, in this implementation of the algorithm, is a dictionary. The dictionary has a value for each of pattern's unique characters, with their value being set to the index of that character's last occurrence in the pattern.
 
 So, for example, if the pattern was "ABADX", the generated lookup table would look like this. Since "A" occurs at indices 0 and 2, the table stores its last index, 2:
 ```python
@@ -87,6 +87,6 @@ When a match is found, the algorithm records its starting index and shifts forwa
 #### Lists
 Lists in this project are used to:
 - store starting indices of pattern matches
-- collect merged start/end ranges in for highlighting
+- collect merged start/end ranges for highlighting
 #### Classes
 A class is used to store each search result and provide string formatting options for it via a function.
