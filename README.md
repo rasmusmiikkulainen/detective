@@ -68,14 +68,18 @@ ABAAXYABADX
 ABADX
    ↑
 
-A is the bad character. Its last position in the pattern is 2, and the mismatch is at position 3, so the shift is 3 - 2 = 1.
+A is the bad character at index 3.
+Its last position in the pattern is 2.
+The shift is 3 - 2 = 1.
 
 2.
 ABAAXYABADX
  ABADX
      ↑
 
-Now X mismatches with Y at index 4. Y does not occur in the pattern, so treat its index as -1. The shift is 4 - (-1) = 5.
+Here Y is the bad character at index 4.
+Y does not occur in the pattern, so its index is treated as -1.
+The shift is 4 - (-1) = 5.
 
 3.
 ABAAXYABADX
