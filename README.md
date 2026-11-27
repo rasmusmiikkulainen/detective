@@ -31,7 +31,7 @@ options:
   -hl, --highlight      highlight matches in each matching line
   -on, --only-nums      print only matching line numbers, without the matching text
 ```
-The user then searches for various terms from the provided ebook while trying different kinds of output formatting options, like so:
+The user then searches for various terms from the provided ebook while trying different kinds of options, like so:
 ```
 $ python main.py "William Shakespeare" shakespeare.txt -c
 The Complete Works of William Shakespeare
